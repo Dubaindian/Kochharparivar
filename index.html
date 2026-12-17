@@ -88,6 +88,70 @@ footer h3{color:var(--gold);letter-spacing:.15em}
 .welcome-actions button.primary{background:linear-gradient(#ffd77a,#d9952c);color:#2a0a05;font-weight:bold;box-shadow:0 5px 0 #5c3a0d}
 @keyframes sealFloat{0%,100%{transform:translateY(0) rotateY(-12deg) rotateX(8deg)}50%{transform:translateY(-12px) rotateY(12deg) rotateX(-6deg)}}
 @media(prefers-reduced-motion:reduce){.welcome,.welcome-seal{transition:none;animation:none}}
+
+/* Responsive layout: retain the desktop design while adapting controls and spacing for touch screens. */
+img,canvas,svg,video{max-width:100%}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+@media(max-width:760px){
+  nav{padding:10px 14px;gap:8px;align-items:stretch}
+  nav>b{font-size:14px;text-align:center;letter-spacing:.16em}
+  nav>div{width:100%;flex-wrap:nowrap;justify-content:flex-start;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 1px 7px;scrollbar-width:thin}
+  nav a{flex:0 0 auto;white-space:nowrap;padding:7px 11px;border:1px solid var(--line);border-radius:22px;font-size:13px}
+  header{min-height:100svh;padding:132px 18px 54px}
+  .hero{width:100%;max-width:680px}
+  h1{font-size:clamp(42px,12vw,88px);overflow-wrap:anywhere}
+  h1 span{font-size:.43em;letter-spacing:.28em}
+  .greet{font-size:12px;letter-spacing:.2em}
+  .tag{font-size:16px;line-height:1.55;margin:20px auto 24px}
+  .btn{min-height:46px;padding:11px 18px}
+  section{padding:76px 18px 16px}
+  .split{grid-template-columns:minmax(0,1fr);gap:14px}
+  .stage{height:280px}
+  .shield{transform:scale(.82);animation-duration:18s}
+  .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:15px}
+  .card{padding:20px}
+  .step{margin-left:34px}
+  .step:before{left:-35px}
+  .timeline:before{left:7px}
+  .wheel{height:300px}
+  .ring{--ring-radius:190px;width:170px;height:210px}
+  .ring article{transform:rotateY(calc(var(--i)*60deg)) translateZ(var(--ring-radius));padding:16px 12px}
+  .ring h3{font-size:21px}
+  .ring p{font-size:13px}
+  #diya{width:min(280px,85vw);height:auto;aspect-ratio:560/460}
+  .welcome{padding:16px}
+  .welcome-panel{padding:26px 18px 22px;border-radius:22px}
+  .welcome-seal{width:120px;height:120px;margin-bottom:16px}
+  .welcome-seal span{font-size:62px}
+  .welcome-panel p{font-size:15px}
+  .welcome-actions{flex-direction:column}
+  .welcome-actions button{width:100%;min-height:48px}
+  footer{margin-top:70px;padding:36px 18px}
+}
+@media(max-width:420px){
+  body{font-size:16px;line-height:1.65}
+  header{padding-left:14px;padding-right:14px}
+  h1{font-size:clamp(38px,11.5vw,54px);letter-spacing:.025em}
+  h1 span{letter-spacing:.2em;padding-left:.2em}
+  .btn{display:block;width:min(100%,290px);margin:10px auto}
+  section{padding-left:15px;padding-right:15px}
+  .stage{height:245px}
+  .shield{transform:scale(.72)}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .tree .card{max-width:100%}
+  .chips{gap:8px}
+  .chips span{font-size:13px;padding:6px 12px}
+  .wheel{height:275px}
+  .ring{--ring-radius:165px;width:150px;height:190px}
+  .ring article{padding:13px 10px}
+  .ring h3{font-size:19px}
+  .ring p{font-size:12px}
+  .controls button{min-height:44px;padding:9px 18px}
+}
+@media(hover:none){
+  .card{transition:none}
+}
 </style>
 </head>
 <body>
@@ -276,7 +340,7 @@ if(!calm)document.querySelectorAll('.card:not(.step)').forEach(c=>{
   c.addEventListener('pointerleave',()=>c.style.transform='');
 });
 let turn=0,auto=!calm;const ring=document.getElementById('ring');
-const spinTo=n=>{turn=n;ring.style.transform=`translateZ(-230px) rotateY(${turn*60}deg)`};spinTo(0);
+const spinTo=n=>{turn=n;const radius=matchMedia('(max-width:760px)').matches?(innerWidth<=420?165:190):230;ring.style.transform=`translateZ(-${radius}px) rotateY(${turn*60}deg)`};spinTo(0);
 document.querySelectorAll('[data-turn]').forEach(b=>b.addEventListener('click',()=>{auto=false;spinTo(turn+Number(b.dataset.turn))}));
 if(!calm)setInterval(()=>{if(auto)spinTo(turn-1)},3500);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
