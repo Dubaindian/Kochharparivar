@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOCHHAR Parivar</title>
+<meta name="claude:search" content="Family website for KOCHHAR Parivar with 3D-style visuals. It presents the history of the Kochhar surname, a timeline, the Kuldevi Dati Swat Ji and who maintains the site.">
+<meta name="description" content="KOCHHAR Parivar: the history of the Kochhar surname, our Punjabi heritage and our Kuldevi, Dati Swat Ji.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#120307;--bg2:#220811;--gold:#f4c35a;--gold2:#ffe6a8;--saffron:#ff8a2a;--text:#fbeedd;--muted:#cfae9c;--line:rgba(244,195,90,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:radial-gradient(ellipse at 50% 0,#3d0d1c,var(--bg) 55%) fixed,var(--bg);color:var(--text);font:17px/1.7 Georgia,"Times New Roman",serif;overflow-x:hidden}
+main,section{overflow-x:clip}
+nav{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:space-between;align-items:center;padding:12px 24px;background:rgba(18,3,7,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav b{color:var(--gold);letter-spacing:.18em}
+nav div{display:flex;flex-wrap:wrap;gap:18px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover,nav a:focus-visible{color:var(--gold2)}
+header{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;padding:90px 16px 60px;perspective:900px}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;transform-style:preserve-3d;transition:transform .15s ease-out}
+.hero>*{transform:translateZ(30px)}
+.greet{color:var(--saffron);letter-spacing:.3em;font-size:14px;text-transform:uppercase}
+h1{font-size:clamp(46px,11vw,132px);line-height:1;margin:14px 0 4px;letter-spacing:.06em;color:var(--gold2);transform:translateZ(80px);
+text-shadow:0 1px 0 #e0a93f,0 2px 0 #cf9632,0 3px 0 #bd8429,0 4px 0 #a87121,0 5px 0 #925f1a,0 6px 0 #7b4e14,0 7px 0 #633e0f,0 18px 30px rgba(0,0,0,.7),0 0 60px rgba(255,138,42,.35)}
+h1 span{display:block;font-size:.5em;letter-spacing:.42em;padding-left:.42em}
+.tag{max-width:620px;margin:26px auto 30px;color:var(--muted)}
+.btn{display:inline-block;margin:6px;padding:12px 26px;border-radius:40px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;box-shadow:0 5px 0 #5c3a0d;transition:.15s}
+.btn.solid{background:linear-gradient(#ffd77a,#d9952c);color:#2a0a05;font-weight:bold}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #5c3a0d}
+section{max-width:1080px;margin:0 auto;padding:90px 22px 20px}
+h2{font-size:clamp(28px,5vw,44px);color:var(--gold);text-align:center;text-shadow:0 3px 0 #5c3a0d}
+.sub{text-align:center;color:var(--muted);max-width:700px;margin:8px auto 44px}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center}
+.stage{height:360px;display:grid;place-items:center;perspective:1000px}
+.shield{position:relative;width:200px;height:250px;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.shield i{position:absolute;inset:0;clip-path:polygon(50% 0,100% 14%,94% 66%,50% 100%,6% 66%,0 14%);background:linear-gradient(135deg,#8a5a15,#f4c35a 45%,#7a4a10)}
+.shield i.face{display:grid;place-items:center;font-style:normal;transform:translateZ(17px);background:linear-gradient(135deg,#a11f2f,#4d0b17 70%);font-size:92px;color:var(--gold2);border:0;text-shadow:0 4px 0 #6b420e}
+.shield i.back{transform:translateZ(-17px) rotateY(180deg)}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,.45);transform-style:preserve-3d;transition:transform .12s ease-out}
+.card h3{color:var(--gold2);font-size:20px;line-height:1.3;margin-bottom:8px;transform:translateZ(28px)}
+.card p{font-size:15px;color:var(--muted);transform:translateZ(14px)}
+.timeline{position:relative;max-width:760px;margin:0 auto;perspective:1200px}
+.timeline:before{content:"";position:absolute;left:9px;top:0;bottom:0;width:3px;background:linear-gradient(var(--saffron),var(--gold),transparent)}
+.step{position:relative;margin:0 0 26px 42px;opacity:0;transform:rotateY(-18deg) translateX(40px);transform-origin:left;transition:.7s}
+.step.on{opacity:1;transform:none}
+.step:before{content:"";position:absolute;left:-42px;top:24px;width:21px;height:21px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3cc,#d18a1d 60%,#5c3a0d)}
+.shrine{display:grid;place-items:center;text-align:center;margin-bottom:36px}
+#diya{width:280px;height:230px}
+.invoke{font-size:clamp(26px,5vw,40px);color:var(--saffron);text-shadow:0 0 24px rgba(255,138,42,.6)}
+.todo{border:1px dashed var(--gold)}
+.note{font-size:14px;color:var(--muted);text-align:center;max-width:720px;margin:26px auto 0}
+.note a,footer a{color:var(--gold)}
+footer{margin-top:100px;border-top:1px solid var(--line);text-align:center;padding:46px 20px;background:var(--bg2)}
+footer h3{color:var(--gold);letter-spacing:.15em}
+@media(prefers-reduced-motion:reduce){.shield{animation:none;transform:rotateY(-24deg)}.step{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.band{height:26px;background:repeating-linear-gradient(45deg,#ff8a2a 0 9px,transparent 9px 18px),repeating-linear-gradient(-45deg,#e0337a 0 9px,transparent 9px 18px),#f4c35a;opacity:.85;margin-top:70px}
+.tree{display:grid;justify-items:center;text-align:center}
+.tree .card{max-width:380px;width:100%}
+.tree .stem{width:3px;height:36px;background:var(--gold)}
+.portrait{width:110px;height:110px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:36px;color:var(--gold2);border:4px solid var(--gold);background:radial-gradient(circle at 35% 30%,#a11f2f,#3a0711);box-shadow:0 12px 24px rgba(0,0,0,.5)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:30px 0}
+.chips span{padding:6px 16px;border-radius:30px;border:1px solid var(--line);color:var(--muted);font-size:15px}
+.chips span.me{background:linear-gradient(#ffd77a,#d9952c);color:#2a0a05;font-weight:bold}
+.card[data-c]{border-top:4px solid var(--c)}
+[data-c="1"]{--c:#ff8a2a}[data-c="2"]{--c:#e0337a}[data-c="3"]{--c:#2fb89a}[data-c="4"]{--c:#8b6cf0}
+.wheel{height:330px;perspective:1100px;display:grid;place-items:center;overflow:hidden}
+.ring{position:relative;width:200px;height:240px;transform-style:preserve-3d;transition:transform .8s}
+.ring article{position:absolute;inset:0;padding:20px 16px;border-radius:18px;text-align:center;display:flex;flex-direction:column;justify-content:center;border:2px solid var(--gold);background:var(--c);color:#fff;transform:rotateY(calc(var(--i)*60deg)) translateZ(230px);backface-visibility:hidden}
+.ring h3{font-size:24px;margin-bottom:8px}.ring p{font-size:14px;line-height:1.5}
+.controls{text-align:center}.controls button{font:inherit;color:var(--gold2);background:transparent;border:1px solid var(--gold);border-radius:30px;padding:8px 22px;margin:6px;cursor:pointer}
+
+/* Interactive 3D welcome experience */
+.welcome{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at center,rgba(75,17,34,.94),rgba(12,2,6,.98));backdrop-filter:blur(12px);transition:opacity .65s ease,visibility .65s ease}
+.welcome.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-panel{width:min(560px,100%);text-align:center;padding:34px 26px 30px;border:1px solid rgba(244,195,90,.55);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.025));box-shadow:0 30px 90px rgba(0,0,0,.65),inset 0 1px rgba(255,255,255,.12);transform-style:preserve-3d;perspective:1000px}
+.welcome-seal{width:150px;height:150px;margin:0 auto 22px;position:relative;transform-style:preserve-3d;animation:sealFloat 4s ease-in-out infinite}
+.welcome-seal:before,.welcome-seal:after{content:"";position:absolute;inset:8px;border:2px solid var(--gold);border-radius:28px;transform:rotate(45deg);box-shadow:0 0 28px rgba(244,195,90,.35),inset 0 0 25px rgba(244,195,90,.12)}
+.welcome-seal:after{inset:22px;border-color:var(--gold2);transform:rotate(0deg);border-radius:50%}
+.welcome-seal span{position:absolute;inset:0;display:grid;place-items:center;font-size:76px;color:var(--gold2);text-shadow:0 5px 0 #75470e,0 12px 25px #000;transform:translateZ(45px)}
+.welcome-panel h2{font-size:clamp(30px,7vw,46px);margin:0 0 10px;color:var(--gold2)}
+.welcome-panel p{color:var(--muted);max-width:420px;margin:0 auto 22px}
+.welcome-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.welcome-actions button{font:inherit;cursor:pointer;border-radius:40px;padding:12px 24px;border:1px solid var(--gold);color:var(--gold2);background:transparent}
+.welcome-actions button.primary{background:linear-gradient(#ffd77a,#d9952c);color:#2a0a05;font-weight:bold;box-shadow:0 5px 0 #5c3a0d}
+@keyframes sealFloat{0%,100%{transform:translateY(0) rotateY(-12deg) rotateX(8deg)}50%{transform:translateY(-12px) rotateY(12deg) rotateX(-6deg)}}
+@media(prefers-reduced-motion:reduce){.welcome,.welcome-seal{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="welcome-panel" id="welcomePanel">
+    <div class="welcome-seal" aria-hidden="true"><span>K</span></div>
+    <p class="greet">ॐ &nbsp; Jai Dati Ji &nbsp; ॐ</p>
+    <h2 id="welcomeTitle">Welcome to KOCHHAR Parivar</h2>
+    <p>A living family heritage. Explore our roots, stories, traditions and shared memories through an immersive experience.</p>
+    <div class="welcome-actions">
+      <button class="primary" id="enterFamily" type="button">Enter the family heritage</button>
+      <button id="skipWelcome" type="button">Skip intro</button>
+    </div>
+  </div>
+</div>
+<nav><b>KOCHHAR PARIVAR</b><div><a href="#name">Our Name</a><a href="#history">History</a><a href="#ancestor">Our Ancestor</a><a href="#biradari">Biradari</a><a href="#culture">Culture</a><a href="#kuldevi">Dati Swat Ji</a><a href="#legacy">Legacy</a><a href="#about">About</a><a href="feedback.html">Feedback &amp; Queries</a></div></nav>
+
+<header id="top">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="hero" id="hero">
+    <p class="greet">ॐ &nbsp; Jai Dati Ji &nbsp; ॐ</p>
+    <h1>KOCHHAR<span>PARIVAR</span></h1>
+    <p class="tag">One name, one family. A Punjabi heritage rooted in undivided Punjab and alive today in Jammu and beyond, under the blessings of our Kuldevi, Dati Swat Ji.</p>
+    <a class="btn solid" href="#history">Explore our history</a><a class="btn" href="#kuldevi">Our Kuldevi</a>
+  </div>
+</header>
+
+<section id="name">
+  <h2>The Name Kochhar</h2>
+  <p class="sub">Also written Kochar, and in Hindi as कोछड़.</p>
+  <div class="split">
+    <div class="stage" aria-hidden="true"><div class="shield"><i class="back"></i><i></i><i class="face">क</i></div></div>
+    <div>
+      <p>Kochhar is a surname of the <strong>Punjabi Khatri</strong> community. One explanation links it to the Sanskrit word <strong><em>kavach</em></strong>, meaning <strong>armour</strong>, an image of protection and courage.</p>
+      <p style="margin-top:16px">The historian R. C. Dogra and the <em>Dictionary of American Family Names</em> give this derivation. Like many surname origins it is a scholarly tradition rather than a proven fact.</p>
+      <p style="margin-top:16px">Among Khatris, Kochhar is counted in the <strong>Bunjahi</strong> group of clans.</p>
+    </div>
+  </div>
+</section>
+
+<section id="history">
+  <h2>Our Journey Through Time</h2>
+  <p class="sub">Milestones recorded for people of the Kochhar name.</p>
+  <div class="timeline">
+    <article class="card step"><h3>Roots in undivided Punjab</h3><p>Before 1947, Kochhars are recorded in the Gujrat and Jhang districts of Punjab and in different parts of India and Pakistan.</p></article>
+    <article class="card step"><h3>1750 · Mokham Chand</h3><p>Born to Vaisakhi Mal, a trader of Kunjah village near Gujrat, in a Kochhar family. He began working life as a munshi (accountant).</p></article>
+    <article class="card step"><h3>1806 · In the service of Maharaja Ranjit Singh</h3><p>Mokham Chand joined the Maharaja and became one of the most distinguished generals of the Sikh Empire.</p></article>
+    <article class="card step"><h3>1812–1814 · Diwan Mokham Chand</h3><p>Honoured with the title of Diwan, he fought the Afghans at Hazro near Attock in 1813. He died at Phillaur in 1814.</p></article>
+    <article class="card step"><h3>A family of administrators</h3><p>His son Diwan Moti Ram, and later Diwan Ram Dayal and Diwan Kirpa Ram, served the Sikh Empire as administrators and commanders.</p></article>
+    <article class="card step"><h3>1947 · Partition</h3><p>Partition divided Punjab, and Punjabi Hindu and Sikh families left the western districts to rebuild their lives in India.</p></article>
+    <article class="card step"><h3>Today</h3><p>Kochhars live in Jammu and Kashmir, Punjab, Delhi and many countries abroad. Our family's own chapter is being written from Jammu.</p></article>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"></div>
+<section id="ancestor">
+  <h2>Our Ancestor</h2>
+  <p class="sub">Every branch remembers its root.</p>
+  <div class="tree">
+    <div class="card"><div class="portrait" aria-hidden="true">🙏</div><h3>Sh. Sikander Lal Ji</h3><p>Our ancestor and grandfather. We remember him with respect and seek his blessings for every generation that follows.</p></div>
+  </div>
+</section>
+
+<section id="biradari">
+  <h2>The Kochhar Biradari</h2>
+  <p class="sub">A biradari is the wider brotherhood: families joined by a shared name, memory and duty to one another.</p>
+  <div class="cards">
+    <div class="card" data-c="1"><h3>Khatri heritage</h3><p>"Khatri" is widely understood as the Punjabi form of the Sanskrit word Kshatriya, meaning warrior.</p></div>
+    <div class="card" data-c="2"><h3>Trade and administration</h3><p>Historically, Khatris worked mostly in trade and banking, and many served as administrators.</p></div>
+    <div class="card" data-c="3"><h3>Gathering together</h3><p>The yearly mel brings relatives from different cities to one place for havan, darshan and bhandara.</p></div>
+    <div class="card" data-c="4"><h3>Our shared values</h3><p>Respect for elders, seva, education, hard work and standing by one another in joy and sorrow.</p></div>
+  </div>
+  <p class="sub" style="margin:44px auto 0">Kochhar among some of the other Bunjahi Khatri clan names:</p>
+  <div class="chips"><span class="me">Kochhar</span><span>Duggal</span><span>Handa</span><span>Johar</span><span>Nanda</span><span>Puri</span><span>Thapar</span><span>Vij</span><span>Wahi</span></div>
+</section>
+
+<section id="kuldevi">
+  <h2>Our Kuldevi · Dati Swat Ji</h2>
+  <p class="sub">The family's divine mother and protector, also referred to as Dadi Swat Ji or Sati Swat Ji.</p>
+  <div class="shrine">
+    <canvas id="diya" width="560" height="460" role="img" aria-label="A lit diya"></canvas>
+    <p class="invoke">जय दाती स्वात जी</p>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>Our faith</h3><p>Our family reveres Dati Swat Ji as Kuldevi. We honour her as the protector of our lineage and pass that devotion to our children.</p></div>
+    <div class="card"><h3>What a Kuldevi means</h3><p>A Kuldevi is the goddess a family or clan holds as its own. Devotion to her is passed from one generation to the next and binds relatives who live far apart.</p></div>
+    <div class="card"><h3>The Biradari gathering</h3><p>In Jammu, many biradaris hold a yearly congregation (mel) at their Dati or Dev Sthan, with havan, prayers and a shared bhandara.</p></div>
+  </div>
+  <div class="card" style="margin-top:22px"><h3>Her roots: an account to be confirmed</h3><p>Dati Swat Ji is described as a revered Kuldevi and ancestral guardian among certain Punjabi Khatri and Arora families, whose roots trace back to the Swat Valley, Malakand and Peshawar regions of the former North-West Frontier Province (today Khyber Pakhtunkhwa, Pakistan). We have not yet found published records confirming this, and welcome what our elders know.</p></div>
+  <div class="cards" style="margin-top:22px">
+    <div class="card" data-c="1"><h3>Dev Sthan</h3><p><strong>Julaka Mohalla, Jammu, India</strong>, in the old city. The holy place of our Kuldevi.<br><a style="color:var(--gold)" href="https://www.google.com/maps/search/?api=1&amp;query=Julaka+Mohalla%2C+Jammu" target="_blank" rel="noopener">View Julaka Mohalla on the map</a></p></div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"></div>
+<section id="culture">
+  <h2>Our Punjabi Colours</h2>
+  <p class="sub">Festivals that Punjabi families hold dear. Turn the wheel.</p>
+  <div class="wheel"><div class="ring" id="ring"><article style="--i:0;--c:#b4441c"><h3>Lohri</h3><p>The winter bonfire, with song, dance, rewri and peanuts.</p></article><article style="--i:1;--c:#8a6a0a"><h3>Baisakhi</h3><p>The spring harvest festival and a day of great joy in Punjab.</p></article><article style="--i:2;--c:#a3214f"><h3>Navratri</h3><p>Nine nights of devotion to the Divine Mother, with kanjak pujan.</p></article><article style="--i:3;--c:#5b3aa8"><h3>Diwali</h3><p>Lamps, prayers and sweets shared with family and neighbours.</p></article><article style="--i:4;--c:#14705c"><h3>Gurpurab</h3><p>Prayer, kirtan and langar, honoured in many Punjabi homes.</p></article><article style="--i:5;--c:#2c6b2f"><h3>Teej</h3><p>Swings, mehndi, bangles and songs of the monsoon.</p></article></div></div>
+  <div class="controls"><button type="button" data-turn="1">&#8249; Previous</button><button type="button" data-turn="-1">Next &#8250;</button></div>
+  <div class="cards" style="margin-top:40px">
+    <div class="card" data-c="2"><h3>Music and dance</h3><p>Bhangra, gidda, the beat of the dhol and wedding songs.</p></div>
+    <div class="card" data-c="3"><h3>Craft and dress</h3><p>Phulkari embroidery, bright dupattas, turbans and juttis.</p></div>
+    <div class="card" data-c="1"><h3>The Punjabi kitchen</h3><p>Sarson da saag, makki di roti, lassi, and an open door for every guest.</p></div>
+    <div class="card" data-c="4"><h3>Life's milestones</h3><p>Birth, mundan and marriage are occasions to gather and seek blessings.</p></div>
+  </div>
+</section>
+
+<section id="legacy">
+  <h2>Kochhars of Note</h2>
+  <p class="sub">People who share our surname. Listing here does not mean they are related to our family.</p>
+  <div class="cards">
+    <div class="card"><h3>Diwan Mokham Chand</h3><p>General of Maharaja Ranjit Singh.</p></div>
+    <div class="card"><h3>Rear Admiral Ajay Kochhar</h3><p>Flag officer of the Indian Navy.</p></div>
+    <div class="card"><h3>Vim Kochhar</h3><p>Indo-Canadian businessman and Senator of Canada.</p></div>
+    <div class="card"><h3>Atul Kochhar</h3><p>Chef honoured with a Michelin star.</p></div>
+    <div class="card"><h3>Archana Kochhar</h3><p>Indian fashion designer.</p></div>
+    <div class="card"><h3>Samir Kochhar</h3><p>Indian actor and presenter.</p></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About This Website</h2>
+  <p class="sub">A home for our family's memory, for this generation and the next.</p>
+  <div class="cards">
+    <div class="card"><h3>Registered &amp; handled by</h3><p><a style="color:var(--gold)" href="https://www.facebook.com/FB.DubaIndian/" target="_blank" rel="noopener">Ashish Kochhar</a><br>R/O Jammu, Jammu and Kashmir</p></div>
+    <div class="card"><h3>Under the guidance of</h3><p>Mr. Verinder Kochhar<br>R/O Jammu, Jammu and Kashmir</p></div>
+    <div class="card"><h3>Our community</h3><p>We are Punjabis, proud of our language, warmth, seva and togetherness.</p></div>
+  </div>
+  <p class="note">Historical sources: <a href="https://en.wikipedia.org/wiki/Kochhar">Wikipedia: Kochhar</a> · <a href="https://en.wikipedia.org/wiki/Mohkam_Chand">Wikipedia: Mohkam Chand</a> · <a href="https://www.thesikhencyclopedia.com/muhkam-chand-diwan">The Sikh Encyclopedia</a> · <a href="https://www.ancestry.com/name-origin?surname=kochhar">Ancestry: Kochhar</a> · <a href="https://en.wikipedia.org/wiki/Khatri">Wikipedia: Khatri</a></p>
+</section>
+
+<footer>
+  <h3>KOCHHAR PARIVAR</h3>
+  <p><a href="feedback.html">Send us your feedback or query</a></p>
+  <p>Registered and handled by <a href="https://www.facebook.com/FB.DubaIndian/" target="_blank" rel="noopener">Ashish Kochhar</a>, R/O Jammu, under the guidance of Mr. Verinder Kochhar, Jammu (J&amp;K).</p>
+  <p>ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ · जय दाती जी</p>
+</footer>
+
+<script>
+(()=>{
+const welcome=document.getElementById('welcome'),welcomePanel=document.getElementById('welcomePanel');
+const closeWelcome=()=>{welcome.classList.add('hidden');document.getElementById('enterFamily').blur()};
+document.getElementById('enterFamily').addEventListener('click',closeWelcome);
+document.getElementById('skipWelcome').addEventListener('click',closeWelcome);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  welcome.addEventListener('pointermove',e=>{const r=welcomePanel.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;welcomePanel.style.transform=`rotateY(${x*9}deg) rotateX(${-y*7}deg)`});
+  welcome.addEventListener('pointerleave',()=>welcomePanel.style.transform='');
+}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sc=document.getElementById('stars'),s=sc.getContext('2d');
+let W,H,mx=0,my=0;
+const N=520,pts=Array.from({length:N},(_,i)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r]});
+function size(){const d=devicePixelRatio||1;W=sc.clientWidth;H=sc.clientHeight;sc.width=W*d;sc.height=H*d;s.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',()=>{size();if(calm)draw(0)});size();
+const hero=document.getElementById('hero');
+if(!calm)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(scrollY<innerHeight)hero.style.transform=`rotateY(${mx*12}deg) rotateX(${-my*10}deg)`});
+function draw(t){
+  s.clearRect(0,0,W,H);
+  const R=Math.min(W,H)*.46,ay=t*.00012+mx,ax=.35+my*.6;
+  const proj=(x,y,z)=>{const X=x*Math.cos(ay)+z*Math.sin(ay),Z=z*Math.cos(ay)-x*Math.sin(ay),Y=y*Math.cos(ax)-Z*Math.sin(ax),Z2=Z*Math.cos(ax)+y*Math.sin(ax),k=2.8/(2.8-Z2);return[W/2+X*R*k,H/2+Y*R*k,k,Z2]};
+  const dot=(p,size,col)=>{s.fillStyle=col;s.beginPath();s.arc(p[0],p[1],size*p[2],0,7);s.fill()};
+  for(const q of pts){const p=proj(q[0]*1.15,q[1]*1.15,q[2]*1.15);dot(p,1.2,`rgba(244,195,90,${.1+(p[3]+1.2)*.18})`)}
+  for(const [rad,tilt,col] of [[1.45,.25,'255,138,42'],[1.7,-.45,'255,230,168']])
+    for(let i=0;i<150;i++){const a=i/150*6.283+t*.0002*(tilt>0?1:-1),p=proj(Math.cos(a)*rad,Math.sin(a)*rad*tilt,Math.sin(a)*rad);dot(p,1,`rgba(${col},${Math.max(.05,.25+p[3]*.2)})`)}
+}
+
+const dc=document.getElementById('diya'),g=dc.getContext('2d');
+function diya(t){
+  g.clearRect(0,0,560,460);
+  const f=Math.sin(t*.006)*7+Math.sin(t*.017)*4;
+  let glow=g.createRadialGradient(280,190,10,280,190,230);glow.addColorStop(0,'rgba(255,160,50,.55)');glow.addColorStop(1,'rgba(255,120,30,0)');g.fillStyle=glow;g.fillRect(0,0,560,460);
+  const flame=(w,h,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(280,290);g.bezierCurveTo(280-w,285,280-w*.8,225,280+f,290-h);g.bezierCurveTo(280+w*.8,225,280+w,285,280,290);g.fill()};
+  flame(72,215+f,'#ff6a1a');flame(50,160+f,'#ffb52e');flame(26,95,'#fff2b8');
+  let bowl=g.createLinearGradient(130,290,430,400);bowl.addColorStop(0,'#e59a55');bowl.addColorStop(.5,'#a8501f');bowl.addColorStop(1,'#4e1d0a');
+  g.fillStyle=bowl;g.beginPath();g.moveTo(125,300);g.bezierCurveTo(160,440,400,440,435,300);g.closePath();g.fill();
+  g.fillStyle='#d98a43';g.beginPath();g.ellipse(280,300,155,28,0,0,7);g.fill();
+  g.fillStyle='#5a2409';g.beginPath();g.ellipse(280,300,132,19,0,0,7);g.fill();
+  g.strokeStyle='#f4e2c0';g.lineWidth=8;g.beginPath();g.moveTo(280,304);g.lineTo(280,282);g.stroke();
+  g.fillStyle='#f4c35a';for(let i=0;i<9;i++){g.beginPath();g.arc(180+i*25,352+Math.sin(i/8*Math.PI)*20,5,0,7);g.fill()}
+}
+if(calm){draw(0);diya(0)}else{const loop=t=>{if(scrollY<innerHeight)draw(t);diya(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+
+if(!calm)document.querySelectorAll('.card:not(.step)').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-4px)`});
+  c.addEventListener('pointerleave',()=>c.style.transform='');
+});
+let turn=0,auto=!calm;const ring=document.getElementById('ring');
+const spinTo=n=>{turn=n;ring.style.transform=`translateZ(-230px) rotateY(${turn*60}deg)`};spinTo(0);
+document.querySelectorAll('[data-turn]').forEach(b=>b.addEventListener('click',()=>{auto=false;spinTo(turn+Number(b.dataset.turn))}));
+if(!calm)setInterval(()=>{if(auto)spinTo(turn-1)},3500);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.step').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>

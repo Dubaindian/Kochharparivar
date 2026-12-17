@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback &amp; Queries · KOCHHAR Parivar</title>
+<meta name="description" content="Send your feedback or query to KOCHHAR Parivar.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 50% 0,#3d0d1c,#120307 60%) fixed,#120307;color:#fbeedd;font:17px/1.6 Georgia,"Times New Roman",serif;padding:30px 16px 60px}
+main{max-width:620px;margin:0 auto;perspective:1100px}\nform{transform-style:preserve-3d;transition:transform .18s ease,box-shadow .18s ease}\n@media(hover:hover) and (prefers-reduced-motion:no-preference){form:hover{box-shadow:0 30px 65px rgba(0,0,0,.58)}}
+a{color:#f4c35a}
+h1{color:#ffe6a8;text-align:center;font-size:clamp(30px,7vw,46px);text-shadow:0 2px 0 #bd8429,0 4px 0 #7b4e14;margin:24px 0 8px}
+.sub{text-align:center;color:#cfae9c;margin-bottom:28px}
+form{background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(244,195,90,.3);border-radius:18px;padding:26px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+label{display:block;margin:14px 0 4px;color:#ffe6a8}
+input,textarea{width:100%;font:inherit;padding:11px 13px;border-radius:10px;border:1px solid rgba(244,195,90,.4);background:#1d060d;color:#fbeedd}
+textarea{min-height:150px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+button{margin-top:20px;width:100%;font:inherit;font-weight:bold;padding:13px;border:0;border-radius:40px;background:linear-gradient(#ffd77a,#d9952c);color:#2a0a05;box-shadow:0 5px 0 #5c3a0d;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#msg{margin-top:20px;padding:12px 14px;border-radius:10px;display:none}
+#msg.warn{display:block;background:#5c1010;border:1px solid #ff6b6b}
+#msg.ok{display:block;background:#0f3d2e;border:1px solid #2fb89a}
+#alt{display:none;margin-top:12px;text-align:center}
+#alt a,#alt button{display:block;width:100%;margin-top:12px;padding:12px;border-radius:40px;border:1px solid #f4c35a;background:transparent;color:#ffe6a8;box-shadow:none;text-decoration:none;font-weight:normal}
+.small{font-size:13px;color:#cfae9c;margin-top:16px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">&larr; Back to KOCHHAR Parivar</a></p>
+  <h1>Feedback &amp; Queries</h1>
+  <p class="sub">Share a memory, a correction or a question with the family.</p>
+  <form id="f" novalidate>
+    <label for="name">Your name</label><input id="name" name="name" maxlength="80" autocomplete="name" required>
+    <label for="email">Your email ID</label><input id="email" name="email" type="email" maxlength="120" autocomplete="email" required>
+    <label for="subject">Subject</label><input id="subject" name="subject" maxlength="120" required>
+    <label for="message">Your query or feedback</label><textarea id="message" name="message" maxlength="3000" required></textarea>
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button id="send" type="submit">Send</button>
+    <div id="msg" role="alert"></div>
+    <p class="small">Your message is securely submitted to the family website and emailed to the family contacts. Please be respectful; abusive, adult or explicit language is not accepted.</p>
+  </form>
+</main>
+<script>
+(()=>{
+const f=document.getElementById('f'),msg=document.getElementById('msg'),btn=document.getElementById('send');
+const show=(kind,text)=>{msg.className=kind;msg.textContent=text;msg.style.display=text?'block':'none'};
+const WORDS=['f+u+c+k+\\w*','f+c?u+k','motherf\\w*','sh[i1]+t+(?:ty)?','bullshit','bitch(?:es)?','bastards?','ass+hole\\w*','cunts?','dickhead','pussy','whores?','sluts?','porn\\w*','xxx+','sexy?','nudes?','naked','boobs?','penis','vagina','blowjobs?','rape[ds]?','rapist','chut[iy]+a\\w*','choot','bh?enc?ho+d\\w*','behen ?ch?od\\w*','mad(?:a|ar)ch?od\\w*','bhos(?:di|ad)\\w*','g[a]+ndu','lund','lauda','lavda','randi','harami','kamin[ae]','kutt[ae]','kutiya','saal[ae]','penchod\\w*','phuddi'];
+const HINDI=['चूतिया','भोसड़ी','मादरचोद','बहनचोद','रंडी','हरामी','गांडू','लौड़ा','ਭੈਣਚੋਦ','ਮਾਦਰਚੋਦ'];
+const re=new RegExp('(^|[^a-z])(?:'+WORDS.join('|')+')(?![a-z])','i');
+const bad=t=>{const n=t.normalize('NFC').toLowerCase().replace(/[@]/g,'a').replace(/\$/g,'s').replace(/0/g,'o').replace(/[*_.\\-]+(?=[a-z])/g,'');return re.test(t.toLowerCase())||re.test(n)||HINDI.some(w=>t.includes(w))};
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(f));
+  for(const k of ['name','email','subject','message']) d[k]=(d[k]||'').trim();
+  if(!d.name||!d.email||!d.subject||!d.message)return show('warn','Please complete all fields.');
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(d.email))return show('warn','Please enter a valid email address.');
+  if(d.name.length>80||d.email.length>120||d.subject.length>120||d.message.length>3000)return show('warn','One or more fields exceed the allowed length.');
+  if(['name','subject','message'].some(k=>bad(d[k]))||bad(d.email.split('@')[0]))return show('warn','Your message contains language that is not accepted. Please revise it; nothing has been sent.');
+  if(d._honey)return;
+  btn.disabled=true;btn.textContent='Sending…';show('','');
+  try{
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+    const response=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d),signal:controller.signal});
+    clearTimeout(timer);
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||'The email could not be sent. Please try again later.');
+    f.reset();show('ok','Thank you. Your query has been emailed to the family successfully.');
+  }catch(error){
+    show('warn',error.name==='AbortError'?'The request timed out. Please check your connection and try again.':(error.message||'Unable to send your query. Please try again.'));
+  }finally{btn.disabled=false;btn.textContent='Send'}
+});
+})();
+</script>
+</body>
+</html>
