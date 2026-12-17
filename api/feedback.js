@@ -23,17 +23,17 @@ module.exports = async function handler(req, res) {
     const message = String(body.message || "").trim();
     if (!name || !email || !subject || !message) return res.status(400).json({ error: "Please complete all required fields." });
     if (name.length > 80 || email.length > 120 || subject.length > 120 || message.length > 3000) return res.status(400).json({ error: "One or more fields exceed the allowed length." });
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) return res.status(400).json({ error: "Please enter a valid email address." });
-    if (/[\\r\\n]/.test(email) || /[\\r\\n]/.test(subject)) return res.status(400).json({ error: "Invalid email or subject format." });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return res.status(400).json({ error: "Please enter a valid email address." });
+    if (/[\r\n]/.test(email) || /[\\r\\n]/.test(subject)) return res.status(400).json({ error: "Invalid email or subject format." });
     const safeName = escapeHtml(name), safeEmail = escapeHtml(email), safeSubject = escapeHtml(subject);
-    const safeMessage = escapeHtml(message).replace(/\\r?\\n/g, "<br>");
+    const safeMessage = escapeHtml(message).replace(/\r?\n/g, "<br>");
     const mail = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { "Authorization": "Bearer " + apiKey, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: from, to: [TO], cc: [CC], reply_to: email,
         subject: "KOCHHAR Parivar query: " + subject,
-        text: "A new KOCHHAR Parivar query was submitted.\\n\\nName: " + name + "\\nEmail: " + email + "\\nSubject: " + subject + "\\n\\n" + message,
+        text: "A new KOCHHAR Parivar query was submitted.\\n\\nName: " + name + "\nEmail: " + email + "\nSubject: " + subject + "\n\n" + message,
         html: "<h2>New KOCHHAR Parivar query</h2><p><b>Name:</b> " + safeName + "</p><p><b>Email:</b> " + safeEmail + "</p><p><b>Subject:</b> " + safeSubject + "</p><hr><p>" + safeMessage + "</p>"
       })
     });
