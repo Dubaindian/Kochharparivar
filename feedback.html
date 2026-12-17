@@ -48,6 +48,12 @@ button:disabled{opacity:.6;cursor:wait}
 (()=>{
 const f=document.getElementById('f'),msg=document.getElementById('msg'),btn=document.getElementById('send');
 const show=(kind,text)=>{msg.className=kind;msg.textContent=text;msg.style.display=text?'block':'none'};
+const readableError = error => {
+  const value = error && error.message;
+  if (typeof value === 'string') return value;
+  if (value && typeof value === 'object') return value.message || value.error || JSON.stringify(value);
+  return '';
+};
 const WORDS=['f+u+c+k+\\w*','f+c?u+k','motherf\\w*','sh[i1]+t+(?:ty)?','bullshit','bitch(?:es)?','bastards?','ass+hole\\w*','cunts?','dickhead','pussy','whores?','sluts?','porn\\w*','xxx+','sexy?','nudes?','naked','boobs?','penis','vagina','blowjobs?','rape[ds]?','rapist','chut[iy]+a\\w*','choot','bh?enc?ho+d\\w*','behen ?ch?od\\w*','mad(?:a|ar)ch?od\\w*','bhos(?:di|ad)\\w*','g[a]+ndu','lund','lauda','lavda','randi','harami','kamin[ae]','kutt[ae]','kutiya','saal[ae]','penchod\\w*','phuddi'];
 const HINDI=['चूतिया','भोसड़ी','मादरचोद','बहनचोद','रंडी','हरामी','गांडू','लौड़ा','ਭੈਣਚੋਦ','ਮਾਦਰਚੋਦ'];
 const re=new RegExp('(^|[^a-z])(?:'+WORDS.join('|')+')(?![a-z])','i');
@@ -69,10 +75,16 @@ f.addEventListener('submit',async e=>{
     const response=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d),signal:controller.signal});
     clearTimeout(timer);
     const result=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(result.error||'The email could not be sent. Please try again later.');
-    f.reset();show('ok','Thank you. Your query has been emailed to the family successfully.');
+    const readable = value => {
+      if (typeof value === 'string') return value;
+      if (value && typeof value === 'object') return value.message || value.error || JSON.stringify(value);
+      return '';
+    };
+    const providerError = readable(result.error) || readable(result.message);
+    if(!response.ok || result.ok === false) throw new Error(providerError || 'The email provider did not confirm delivery. Please try again later.');
+    f.reset();show('ok','Thank you. Your query has been accepted by the email service.');
   }catch(error){
-    show('warn',error.name==='AbortError'?'The request timed out. Please check your connection and try again.':(error.message||'Unable to send your query. Please try again.'));
+    show('warn',error.name==='AbortError'?'The request timed out. Please check your connection and try again.':(readableError(error)||'Unable to send your query. Please try again.'));
   }finally{btn.disabled=false;btn.textContent='Send'}
 });
 })();
