@@ -25,7 +25,7 @@ module.exports = async function handler(req, res) {
     if (/[\r\n]/.test(email) || /[\r\n]/.test(subject)) return res.status(400).json({ error: "Invalid email or subject format." });
     const safeName = escapeHtml(name), safeEmail = escapeHtml(email), safeSubject = escapeHtml(subject);
     const safeMessage = escapeHtml(message).replace(/\r?\n/g, "<br>");
-    const mail = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(TO), {
+    const mail = await fetch("https://formsubmit.co/ajax/duwoxu, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
