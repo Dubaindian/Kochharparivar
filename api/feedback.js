@@ -22,7 +22,7 @@ module.exports = async function handler(req, res) {
     if (!name || !email || !subject || !message) return res.status(400).json({ error: "Please complete all required fields." });
     if (name.length > 80 || email.length > 120 || subject.length > 120 || message.length > 3000) return res.status(400).json({ error: "One or more fields exceed the allowed length." });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return res.status(400).json({ error: "Please enter a valid email address." });
-    if (/[\r\n]/.test(email) || /[\\r\\n]/.test(subject)) return res.status(400).json({ error: "Invalid email or subject format." });
+    if (/[\r\n]/.test(email) || /[\r\n]/.test(subject)) return res.status(400).json({ error: "Invalid email or subject format." });
     const safeName = escapeHtml(name), safeEmail = escapeHtml(email), safeSubject = escapeHtml(subject);
     const safeMessage = escapeHtml(message).replace(/\r?\n/g, "<br>");
     const mail = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(TO), {
