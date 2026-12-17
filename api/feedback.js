@@ -40,7 +40,15 @@ module.exports = async function handler(req, res) {
       })
     });
     const result = await mail.json().catch(() => ({}));
-    if (!mail.ok || result.success === false || result.success === "false") { console.error("FormSubmit rejected feedback email:", mail.status, result); return res.status(502).json({ error: result.message || "The email provider could not deliver your query. Please try again later." }); }
+    if (!mail.ok || String(result.success).toLowerCase() !== "true") {
+      console.error("FormSubmit rejected feedback email:", mail.status, result);
+      const detail = typeof result.message === "string"
+        ? result.message
+        : (result.message && typeof result.message === "object"
+          ? JSON.stringify(result.message)
+          : JSON.stringify(result));
+      return res.status(502).json({ error: detail || "FormSubmit did not confirm delivery. Please try again later." });
+    }
     return res.status(200).json({ ok: true, id: result.id });
   } catch (error) { console.error("Feedback API error:", error); return res.status(400).json({ error: "The submission could not be processed. Please check the form and try again." }); }
 }
