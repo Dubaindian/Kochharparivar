@@ -39,15 +39,29 @@ module.exports = async function handler(req, res) {
         _url: "https://kochharparivar.vercel.app/feedback"
       })
     });
-    const result = await mail.json().catch(() => ({}));
+    const rawResponse = await mail.text();
+    let result = {};
+    try { result = rawResponse ? JSON.parse(rawResponse) : {}; }
+    catch (_) {
+      console.error("FormSubmit returned non-JSON response:", mail.status, rawResponse.slice(0, 1200));
+      return res.status(502).json({
+        error: "FormSubmit returned a non-JSON response (HTTP " + mail.status + ").",
+        providerStatus: mail.status,
+        providerResponse: rawResponse.slice(0, 500)
+      });
+    }
     if (!mail.ok || String(result.success).toLowerCase() !== "true") {
       console.error("FormSubmit rejected feedback email:", mail.status, result);
       const detail = typeof result.message === "string"
         ? result.message
         : (result.message && typeof result.message === "object"
           ? JSON.stringify(result.message)
-          : JSON.stringify(result));
-      return res.status(502).json({ error: detail || "FormSubmit did not confirm delivery. Please try again later." });
+          : "No success confirmation was returned.");
+      return res.status(502).json({
+        error: detail,
+        providerStatus: mail.status,
+        providerSuccess: result.success === undefined ? null : result.success
+      });
     }
     return res.status(200).json({ ok: true, id: result.id });
   } catch (error) { console.error("Feedback API error:", error); return res.status(400).json({ error: "The submission could not be processed. Please check the form and try again." }); }
