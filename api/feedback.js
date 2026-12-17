@@ -11,9 +11,7 @@ module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
   if (req.method !== "POST") { res.setHeader("Allow", "POST"); return res.status(405).json({ error: "Method not allowed." }); }
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM_EMAIL;
-  if (!apiKey || !from) return res.status(503).json({ error: "Email delivery is not configured yet. Please contact the website administrator." });
+  // FormSubmit handles delivery without requiring a custom sending domain or API key.
   try {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
     if (body._honey) return res.status(200).json({ ok: true });
@@ -27,18 +25,22 @@ module.exports = async function handler(req, res) {
     if (/[\r\n]/.test(email) || /[\\r\\n]/.test(subject)) return res.status(400).json({ error: "Invalid email or subject format." });
     const safeName = escapeHtml(name), safeEmail = escapeHtml(email), safeSubject = escapeHtml(subject);
     const safeMessage = escapeHtml(message).replace(/\r?\n/g, "<br>");
-    const mail = await fetch("https://api.resend.com/emails", {
+    const mail = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(TO), {
       method: "POST",
-      headers: { "Authorization": "Bearer " + apiKey, "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
-        from: from, to: [TO], cc: [CC], reply_to: email,
+        name: name,
+        email: email,
         subject: "KOCHHAR Parivar query: " + subject,
-        text: "A new KOCHHAR Parivar query was submitted.\\n\\nName: " + name + "\nEmail: " + email + "\nSubject: " + subject + "\n\n" + message,
-        html: "<h2>New KOCHHAR Parivar query</h2><p><b>Name:</b> " + safeName + "</p><p><b>Email:</b> " + safeEmail + "</p><p><b>Subject:</b> " + safeSubject + "</p><hr><p>" + safeMessage + "</p>"
+        message: "A new KOCHHAR Parivar query was submitted.\\n\\nName: " + name + "\nEmail: " + email + "\nSubject: " + subject + "\n\n" + message,
+        _cc: CC,
+        _replyto: email,
+        _template: "table",
+        _url: "https://kochharparivar.vercel.app/feedback"
       })
     });
     const result = await mail.json().catch(() => ({}));
-    if (!mail.ok) { console.error("Resend rejected feedback email:", mail.status, result); return res.status(502).json({ error: "The email provider could not deliver your query. Please try again later." }); }
+    if (!mail.ok) { console.error("FormSubmit rejected feedback email:", mail.status, result); return res.status(502).json({ error: "The email provider could not deliver your query. Please try again later." }); }
     return res.status(200).json({ ok: true, id: result.id });
   } catch (error) { console.error("Feedback API error:", error); return res.status(400).json({ error: "The submission could not be processed. Please check the form and try again." }); }
 }
