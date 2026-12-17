@@ -33,8 +33,7 @@ button:disabled{opacity:.6;cursor:wait}
   <p><a href="index.html">&larr; Back to KOCHHAR Parivar</a></p>
   <h1>Feedback &amp; Queries</h1>
   <p class="sub">Share a memory, a correction or a question with the family.</p>
-  <form id="f" action="https://formsubmit.co/ashishkochhar@hotmail.com" method="POST" novalidate>
-    <input type="hidden" name="_next" value="https://kochharparivar.vercel.app/feedback?submitted=1">
+  <form id="f" action="https://formsubmit.co/ajax/ashishkochhar@hotmail.com" method="POST" novalidate>
     <input type="hidden" name="_cc" value="kochhar13@gmail.com">
     <input type="hidden" name="_replyto" id="replyto">
     <input type="hidden" name="_subject" id="mailSubject" value="New KOCHHAR Parivar feedback">
@@ -62,20 +61,54 @@ const WORDS=['f+u+c+k+\\w*','f+c?u+k','motherf\\w*','sh[i1]+t+(?:ty)?','bullshit
 const HINDI=['चूतिया','भोसड़ी','मादरचोद','बहनचोद','रंडी','हरामी','गांडू','लौड़ा','ਭੈਣਚੋਦ','ਮਾਦਰਚੋਦ'];
 const re=new RegExp('(^|[^a-z])(?:'+WORDS.join('|')+')(?![a-z])','i');
 const bad=t=>{const n=t.normalize('NFC').toLowerCase().replace(/[@]/g,'a').replace(/\$/g,'s').replace(/0/g,'o').replace(/[*_.\\-]+(?=[a-z])/g,'');return re.test(t.toLowerCase())||re.test(n)||HINDI.some(w=>t.includes(w))};
-f.addEventListener('submit',e=>{
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(btn.disabled)return;
   const d=Object.fromEntries(new FormData(f));
   for(const k of ['name','email','subject','message']) d[k]=(d[k]||'').trim();
-  const reject=message=>{e.preventDefault();show('warn',message);};
-  if(!d.name||!d.email||!d.subject||!d.message)return reject('Please complete all fields.');
+  if(!d.name||!d.email||!d.subject||!d.message){show('warn','Please complete all fields.');return;}
   const emailField=document.getElementById('email');
   emailField.value=d.email;
-  if(!emailField.checkValidity())return reject('Please enter a valid email address.');
-  if(d.name.length>80||d.email.length>120||d.subject.length>120||d.message.length>3000)return reject('One or more fields exceed the allowed length.');
-  if(['name','subject','message'].some(k=>bad(d[k]))||bad(d.email.split('@')[0]))return reject('Your message contains language that is not accepted. Please revise it; nothing has been sent.');
-  if(d._honey)return reject('Unable to submit this form.');
-  document.getElementById('replyto').value=d.email;
-  document.getElementById('mailSubject').value='KOCHHAR Parivar query: '+d.subject;
+  if(!emailField.checkValidity()){show('warn','Please enter a valid email address.');return;}
+  if(d.name.length>80||d.email.length>120||d.subject.length>120||d.message.length>3000){show('warn','One or more fields exceed the allowed length.');return;}
+  if(['name','subject','message'].some(k=>bad(d[k]))||bad(d.email.split('@')[0])){show('warn','Your message contains language that is not accepted. Please revise it; nothing has been sent.');return;}
+  if(d._honey){show('warn','Unable to submit this form.');return;}
+  const payload={
+    name:d.name,
+    email:d.email,
+    subject:d.subject,
+    message:d.message,
+    _subject:'KOCHHAR Parivar query: '+d.subject,
+    _replyto:d.email,
+    _cc:'kochhar13@gmail.com',
+    _template:'table',
+    _url:'https://kochharparivar.vercel.app/feedback'
+  };
   btn.disabled=true;btn.textContent='Sending…';show('','');
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),25000);
+  try{
+    const response=await fetch(f.action,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload),
+      signal:controller.signal
+    });
+    const raw=await response.text();
+    let result={};
+    try{result=raw?JSON.parse(raw):{};}catch(_){throw new Error('Email service returned an unreadable response (HTTP '+response.status+').');}
+    if(!response.ok||String(result.success).toLowerCase()!=='true'){
+      const detail=typeof result.message==='string'?result.message:(result.message?JSON.stringify(result.message):'');
+      throw new Error(detail||'The email service did not accept this submission (HTTP '+response.status+').');
+    }
+    f.reset();
+    show('ok','Thank you for your message! Your query has been accepted for delivery to the family contacts.');
+  }catch(error){
+    const message=error.name==='AbortError'?'The email service took too long to respond. Please try again later.':(error.message||'Unable to submit your message. Please try again.');
+    show('warn',message);
+  }finally{
+    clearTimeout(timer);btn.disabled=false;btn.textContent='Send';
+  }
 });
 if(new URLSearchParams(location.search).get('submitted')==='1'){
   show('ok','Thank you. FormSubmit has accepted your submission. Please check the family inbox.');
