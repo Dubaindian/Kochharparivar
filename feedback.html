@@ -57,7 +57,7 @@ f.addEventListener('submit',async e=>{
   const d=Object.fromEntries(new FormData(f));
   for(const k of ['name','email','subject','message']) d[k]=(d[k]||'').trim();
   if(!d.name||!d.email||!d.subject||!d.message)return show('warn','Please complete all fields.');
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(d.email))return show('warn','Please enter a valid email address.');
+  if(!/^[^\s@]+@[^\s@]+\\.[^\s@]{2,}$/.test(d.email))return show('warn','Please enter a valid email address.');
   if(d.name.length>80||d.email.length>120||d.subject.length>120||d.message.length>3000)return show('warn','One or more fields exceed the allowed length.');
   if(['name','subject','message'].some(k=>bad(d[k]))||bad(d.email.split('@')[0]))return show('warn','Your message contains language that is not accepted. Please revise it; nothing has been sent.');
   if(d._honey)return;
