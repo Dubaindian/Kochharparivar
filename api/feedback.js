@@ -40,7 +40,7 @@ module.exports = async function handler(req, res) {
       })
     });
     const result = await mail.json().catch(() => ({}));
-    if (!mail.ok) { console.error("FormSubmit rejected feedback email:", mail.status, result); return res.status(502).json({ error: "The email provider could not deliver your query. Please try again later." }); }
+    if (!mail.ok || result.success === false || result.success === "false") { console.error("FormSubmit rejected feedback email:", mail.status, result); return res.status(502).json({ error: result.message || "The email provider could not deliver your query. Please try again later." }); }
     return res.status(200).json({ ok: true, id: result.id });
   } catch (error) { console.error("Feedback API error:", error); return res.status(400).json({ error: "The submission could not be processed. Please check the form and try again." }); }
 }
