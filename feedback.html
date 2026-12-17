@@ -71,18 +71,30 @@ f.addEventListener('submit',async e=>{
   if(d._honey)return;
   btn.disabled=true;btn.textContent='Sending…';show('','');
   try{
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
-    const response=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d),signal:controller.signal});
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+    const payload={
+      name:d.name,
+      email:d.email,
+      subject:'KOCHHAR Parivar query: '+d.subject,
+      message:'A new KOCHHAR Parivar query was submitted.\\n\\nName: '+d.name+'\\nEmail: '+d.email+'\\nSubject: '+d.subject+'\\n\\n'+d.message,
+      _cc:'kochhar13@gmail.com',
+      _replyto:d.email,
+      _template:'table',
+      _url:'https://kochharparivar.vercel.app/feedback'
+    };
+    const response=await fetch('https://formsubmit.co/ajax/duwoxu',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload),
+      signal:controller.signal
+    });
     clearTimeout(timer);
     const result=await response.json().catch(()=>({}));
-    const readable = value => {
-      if (typeof value === 'string') return value;
-      if (value && typeof value === 'object') return value.message || value.error || JSON.stringify(value);
-      return '';
-    };
-    const providerError = readable(result.error) || readable(result.message);
-    if(!response.ok || result.ok === false) throw new Error(providerError || 'The email provider did not confirm delivery. Please try again later.');
-    f.reset();show('ok','Thank you. Your query has been accepted by the email service.');
+    const providerMessage=typeof result.message==='string'?result.message:(result.message?JSON.stringify(result.message):'');
+    if(!response.ok || String(result.success).toLowerCase()!=='true') {
+      throw new Error(providerMessage||('FormSubmit rejected the request (HTTP '+response.status+').'));
+    }
+    f.reset();show('ok','Thank you. Your query has been accepted by FormSubmit.');
   }catch(error){
     show('warn',error.name==='AbortError'?'The request timed out. Please check your connection and try again.':(readableError(error)||'Unable to send your query. Please try again.'));
   }finally{btn.disabled=false;btn.textContent='Send'}
