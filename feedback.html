@@ -26,6 +26,25 @@ button:disabled{opacity:.6;cursor:wait}
 #alt{display:none;margin-top:12px;text-align:center}
 #alt a,#alt button{display:block;width:100%;margin-top:12px;padding:12px;border-radius:40px;border:1px solid #f4c35a;background:transparent;color:#ffe6a8;box-shadow:none;text-decoration:none;font-weight:normal}
 .small{font-size:13px;color:#cfae9c;margin-top:16px;text-align:center}
+
+/* Responsive form layout for phones and tablets */
+@media(max-width:640px){
+  body{padding:18px 12px calc(32px + env(safe-area-inset-bottom));font-size:16px}
+  main{width:100%;max-width:620px}
+  h1{font-size:clamp(29px,8vw,40px);line-height:1.15;margin:22px 0 10px}
+  .sub{font-size:15px;line-height:1.5;margin:0 auto 22px}
+  form{padding:20px 16px;border-radius:16px}
+  label{font-size:15px;margin-top:16px}
+  input,textarea{font-size:16px;min-height:46px;padding:12px}
+  textarea{min-height:145px}
+  button{min-height:48px;padding:12px}
+  .small{font-size:12px;line-height:1.5}
+}
+@media(max-width:360px){
+  body{padding-left:10px;padding-right:10px}
+  form{padding:17px 13px}
+  h1{font-size:29px}
+}
 </style>
 </head>
 <body>
